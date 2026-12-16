@@ -3,10 +3,17 @@
     "title": "내 예약",
     "empty": "다가오는 예약이 없어요",
     "badge_cancelable": "취소 가능",
+    "badge_confirmed": "확인됨",
+    "closed": "취소 마감이 지났어요",
     "cancel_button": "취소하기"
+  },
+  "confirm": {
+    "button": "참석 확인",
+    "done": "참석을 확인했어요"
   },
   "cancel": {
     "button": "예약 취소",
+    "call_button": "병원에 전화하기",
     "notice": "진료 24시간 전까지 취소할 수 있어요",
     "blocked": "진료 24시간 이내에는 앱에서 취소할 수 없어요. 병원에 전화해 주세요.",
     "deadline_left": "취소 마감까지 {hours}시간 남았어요",
