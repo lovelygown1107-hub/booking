@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>booking · 진료 안내 회신 확정 시안 (가정값 기준)</title>
+<style>
+:root{
+  --primary:#0084ff; --primary-hover:#0077e6; --on-primary:#ffffff;
+  --text-title:#202326; --text-default:#41454b; --text-sub:#707780; --text-muted:#a8b2c1;
+  --line:#eaedf2; --line-input:#d9e0e9; --surface:#ffffff; --bg:#f8f9fb; --sheet:#eaedf2;
+  --danger:#ff5353; --dim:#41454bb2; --ok:#2ed085;
+  --r:8px; --s1:8px; --s2:16px; --s3:24px;
+  --shadow:0 8px 8px -4px #18274B14, 0 4px 6px -4px #18274B1F;
+  --font:"Pretendard","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#e9ecf1;font-family:var(--font);color:var(--text-default);letter-spacing:-0.02em}
+header.top{padding:24px 32px 8px}
+header.top h1{margin:0 0 8px;font-size:20px;color:var(--text-title)}
+header.top p{margin:4px 0;font-size:13px;color:var(--text-sub);max-width:960px;line-height:1.5}
+.badge-assume{display:inline-block;background:#fff0db;color:#a85400;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700;margin-right:6px}
+.row{display:flex;gap:24px;padding:16px 32px 48px;overflow-x:auto;align-items:flex-start}
+.col{flex:0 0 auto;width:375px}
+.cap{font-size:13px;font-weight:700;color:var(--text-title);margin:0 0 4px}
+.sub{font-size:12px;color:var(--text-sub);margin:0 0 8px;line-height:1.4;min-height:34px}
+.phone{width:375px;height:700px;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;position:relative;display:flex;flex-direction:column}
+.appbar{height:56px;display:flex;align-items:center;padding:0 var(--s2);border-bottom:1px solid var(--line);font-weight:700;font-size:18px;color:var(--text-title)}
+.body{flex:1;padding:var(--s2);overflow:hidden}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:var(--s2);margin-bottom:var(--s1);background:var(--surface)}
+.card h3{margin:0 0 4px;font-size:16px;color:var(--text-title)}
+.card .meta{font-size:14px;color:var(--text-default);margin:2px 0}
+.hosp{font-size:18px;font-weight:700;color:var(--text-title);margin:0 0 var(--s2)}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.kv span:first-child{color:var(--text-sub)}
+.badge{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;background:var(--sheet);color:var(--text-default)}
+.badge .dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.badge.warn{background:#fff0db;color:#a85400}
+.notice{font-size:13px;color:var(--text-sub);line-height:1.5;margin:var(--s2) 0 var(--s1)}
+.helper{font-size:13px;color:var(--text-default);margin:4px 0 var(--s2)}
+.actions{position:absolute;left:0;right:0;bottom:0;padding:var(--s2);display:flex;flex-direction:column;gap:var(--s1);background:var(--surface);border-top:1px solid var(--line)}
+.btn{height:44px;border-radius:var(--r);font:inherit;font-size:16px;font-weight:700;border:1px solid transparent;width:100%;cursor:pointer}
+.btn.primary{background:var(--primary);color:var(--on-primary)}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.line{background:#fff;border-color:var(--line-input);color:var(--text-default)}
+.btn.disabled{background:var(--sheet);color:var(--text-sub);cursor:not-allowed}
+.btn.danger{background:var(--danger);color:#fff}
+.btn:focus-visible{outline:3px solid #0084ff66;outline-offset:2px}
+.dim{position:absolute;inset:0;background:var(--dim);display:flex;align-items:center;justify-content:center}
+.modal{width:310px;background:#fff;border-radius:var(--r);padding:var(--s3) var(--s2) var(--s2);box-shadow:var(--shadow)}
+.modal h3{margin:0 0 8px;font-size:18px;color:var(--text-title)}
+.modal p{margin:0 0 var(--s2);font-size:14px;color:var(--text-default);line-height:1.5}
+.modal .two{display:flex;gap:8px}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:#41454bcc;color:#fff;border-radius:var(--r);padding:12px 16px;font-size:14px}
+.msg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.5;color:var(--text-default);margin-bottom:var(--s2)}
+.msg small{display:block;color:var(--text-sub);font-size:12px;margin-bottom:4px}
+.spec{max-width:1100px;margin:0 32px 48px;background:#fff;border-radius:12px;padding:24px;font-size:13px;line-height:1.6}
+.spec h2{margin:0 0 8px;font-size:16px;color:var(--text-title)}
+.spec table{border-collapse:collapse;width:100%;margin:8px 0 16px}
+.spec th,.spec td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.spec th{background:var(--bg)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>진료 안내 회신 확정 · 환자 앱 시안</h1>
+  <p><span class="badge-assume">가정</span>PRD.md v.0.4의 임의 가정값(Q1~Q6)을 기준으로 만든 시안입니다. 확정이 아니며, 표시된 문구는 확정 문구가 아닙니다. 병원 · 사람은 가상입니다.</p>
+  <p>토큰은 design.md의 Figma 변수 값을 그대로 썼습니다(주요색 #0084ff, 모서리 8, 간격 8 · 16 · 24, 버튼 높이 44는 모바일 제안값).</p>
+</header>
+
+<div class="row">
+
+  <div class="col">
+    <p class="cap">① 안내 문자 · 푸시 (진료 48시간 전, 가정 Q1 · Q3)</p>
+    <p class="sub">문자 속 링크 또는 푸시를 누르면 ② 예약 상세로 이동</p>
+    <div class="phone">
+      <div class="appbar">알림</div>
+      <div class="body">
+        <div class="msg"><small>문자 · [클리닉예약]</small>12월 7일(월) 14:00 진료 예정입니다. 앱에서 참석 여부를 알려 주세요. 취소는 진료 24시간 전까지 가능해요.<br><span style="color:#0084ff;text-decoration:underline">앱에서 확인하기</span></div>
+        <div class="msg"><small>푸시 · 클리닉예약</small>[문구 필요] 진료 안내 푸시 (문자와 같은 내용을 줄여 쓸 수 있음)</div>
+        <div class="msg"><small>2차 안내 · 회신이 없는 예약만 · 진료 26시간 전 (가정 Q5)</small>[문구 필요]</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">② 예약 상세 · 마감 전 · 회신 전</p>
+    <p class="sub">REQ-02 · REQ-05. 진료 24시간보다 길게 남음</p>
+    <div class="phone">
+      <div class="appbar">예약 상세</div>
+      <div class="body">
+        <p class="hosp">스타 피부과</p>
+        <div class="kv"><span>진료과</span><span>피부과</span></div>
+        <div class="kv"><span>진료 일시</span><span>12월 7일(월) 14:00</span></div>
+        <p class="notice">진료 24시간 전까지 취소할 수 있어요</p>
+        <p class="helper">취소 마감까지 22시간 남았어요</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary">참석 확인</button>
+        <button class="btn line">예약 취소</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">③ 예약 상세 · 확인됨</p>
+    <p class="sub">참석 확인 후. 취소는 마감까지 계속 가능</p>
+    <div class="phone">
+      <div class="appbar">예약 상세</div>
+      <div class="body">
+        <p class="hosp">스타 피부과 <span class="badge"><span class="dot"></span>확인됨</span></p>
+        <div class="kv"><span>진료과</span><span>피부과</span></div>
+        <div class="kv"><span>진료 일시</span><span>12월 7일(월) 14:00</span></div>
+        <p class="notice">진료 24시간 전까지 취소할 수 있어요</p>
+        <p class="helper">취소 마감까지 21시간 남았어요</p>
+      </div>
+      <div class="actions">
+        <button class="btn line">예약 취소</button>
+      </div>
+      <div class="toast">참석을 확인했어요 <span style="opacity:.7">([문구 필요])</span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">④ 예약 상세 · 마감 후</p>
+    <p class="sub">앱 취소 불가. 「병원에 전화하기」는 전화번호 데이터가 있어야 함 [확인 필요]</p>
+    <div class="phone">
+      <div class="appbar">예약 상세</div>
+      <div class="body">
+        <p class="hosp">스타 피부과</p>
+        <div class="kv"><span>진료과</span><span>피부과</span></div>
+        <div class="kv"><span>진료 일시</span><span>12월 7일(월) 14:00</span></div>
+        <p class="notice">진료 24시간 전까지 취소할 수 있어요</p>
+        <p class="helper">진료 24시간 이내에는 앱에서 취소할 수 없어요. 병원에 전화해 주세요.</p>
+      </div>
+      <div class="actions">
+        <button class="btn line">병원에 전화하기</button>
+        <button class="btn disabled" disabled>예약 취소</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">⑤ 취소 확인 팝업</p>
+    <p class="sub">되돌릴 수 없는 행동 앞의 확인. 거절 · 취소에만 danger 색</p>
+    <div class="phone">
+      <div class="appbar">예약 상세</div>
+      <div class="body">
+        <p class="hosp">스타 피부과</p>
+        <div class="kv"><span>진료 일시</span><span>12월 7일(월) 14:00</span></div>
+      </div>
+      <div class="dim">
+        <div class="modal" role="dialog" aria-label="예약 취소 확인">
+          <h3>정말 취소할까요?</h3>
+          <p>취소하면 이 예약을 되돌릴 수 없어요.</p>
+          <div class="two">
+            <button class="btn line">아니요</button>
+            <button class="btn danger">취소할게요</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <p class="cap">⑥ 내 예약 목록</p>
+    <p class="sub">마감 후에는 「취소하기」 대신 「병원 전화」 (가정 REQ-05)</p>
+    <div class="phone">
+      <div class="appbar">내 예약</div>
+      <div class="body">
+        <div class="card"><h3>스타 피부과 <span class="badge"><span class="dot"></span>확인됨</span></h3><p class="meta">12월 7일(월) 14:00</p><p class="meta"><span class="badge">취소 가능</span></p></div>
+        <div class="card"><h3>청담 내과</h3><p class="meta">12월 8일(화) 10:30</p><p class="meta"><span class="badge">취소 가능</span> <span class="badge warn">확인 필요</span></p></div>
+        <div class="card"><h3>서울 정형외과</h3><p class="meta">12월 6일(일) 16:00</p><p class="meta" style="color:#707780">취소 마감이 지났어요</p></div>
+        <div class="card"><p class="meta" style="color:#707780;text-align:center">다가오는 예약이 없을 때: 「다가오는 예약이 없어요」</p></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section class="spec">
+  <h2>상태와 근거</h2>
+  <table>
+    <tr><th>화면</th><th>상태</th><th>PRD 근거</th></tr>
+    <tr><td>②</td><td>취소 가능 · 회신 전</td><td>REQ-02 REQ-05 · 5절 상태 정의</td></tr>
+    <tr><td>③</td><td>확인됨</td><td>REQ-02 (확인됨)</td></tr>
+    <tr><td>④</td><td>취소 불가(마감 후)</td><td>REQ-05, 기존 문구 <code>cancel.blocked</code></td></tr>
+    <tr><td>⑤</td><td>취소 확인</td><td>기존 문구 <code>cancel.confirm_*</code></td></tr>
+    <tr><td>⑥</td><td>목록 상태 배지</td><td>REQ-05 (목록 마감 후 표시는 가정)</td></tr>
+  </table>
+  <h2>이 시안에서 확인되지 않은 것</h2>
+  <ul>
+    <li>환자 앱용 Figma 프레임이 없어 레이아웃은 이 저장소 화면 코드와 design.md 토큰으로만 구성한 것입니다.</li>
+    <li>로딩 · 오류(취소 실패) 화면은 그리지 않았습니다 (근거 없음).</li>
+    <li>화면 속 병원 이름 · 시간은 가상 예시입니다.</li>
+  </ul>
+</section>
+</body>
+</html>
